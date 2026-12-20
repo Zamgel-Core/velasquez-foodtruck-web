@@ -1,0 +1,132 @@
+.tv-chalkboard[data-tv-theme="christmas"] {
+  --chalk: #fff7e7; --ember: #ffe29b; --paprika: #b6414e;
+  --edge: #527f63; --panel: #111f1a; --shadow: #102019;
+  --season-tint: #4a966652; --season-tint-alt: #b4314152;
+  --light1: #ffd88d; --light2: #ed6674; --light3: #9ce1b0;
+}
+
+.tv-chalkboard[data-tv-theme="valentine"] {
+  --chalk: #fff1f5; --ember: #ffbfd2; --paprika: #ae416a;
+  --edge: #ac5075; --panel: #301721; --shadow: #28131c;
+  --season-tint: #b64e7752; --season-tint-alt: #a3316252;
+  --light1: #ffbee0; --light2: #fa6c97; --light3: #ffd39e;
+}
+
+.tv-chalkboard[data-tv-theme="july4"] {
+  --chalk: #f1f6ff; --ember: #c6e0ff; --paprika: #a93647;
+  --edge: #547eb4; --panel: #15243a; --shadow: #101928;
+  --season-tint: #235da67a; --season-tint-alt: #b8354b55;
+  --light1: #eaf5ff; --light2: #ff737f; --light3: #8ac4ff;
+}
+
+.tv-chalkboard[data-tv-theme="halloween"] {
+  --chalk: #fff1dc; --ember: #ffba6d; --paprika: #8b51ab;
+  --edge: #8b589c; --panel: #24182d; --shadow: #1d1327;
+  --season-tint: #8349a778; --season-tint-alt: #d171374d;
+  --light1: #ffae69; --light2: #d293ff; --light3: #c5a0bf;
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) {
+  background-color: var(--shadow);
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) .tv-menu-glow {
+  background:
+    radial-gradient(ellipse at top left, var(--season-tint), transparent 58%),
+    radial-gradient(ellipse at bottom right, var(--season-tint-alt), transparent 52%);
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) :is(.tv-menu-hero,.tv-menu-qr,.tv-menu-list,.tv-menu-clock) {
+  border-color: var(--edge);
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) :is(.tv-menu-qr,.tv-menu-list) {
+  background-color: var(--panel);
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) .tv-menu-category {
+  background: var(--ember);
+}
+
+.tv-chalkboard:not([data-tv-theme="pizarra"]) .tv-chalk-truck-track::after {
+  border-color: var(--edge);
+}
+
+.tv-chalkboard[data-tv-theme="christmas"] .tv-chalk-corner { filter: hue-rotate(35deg) saturate(.9); }
+.tv-chalkboard[data-tv-theme="valentine"] .tv-chalk-corner { filter: hue-rotate(303deg); }
+.tv-chalkboard[data-tv-theme="july4"] .tv-chalk-corner { filter: hue-rotate(185deg); }
+.tv-chalkboard[data-tv-theme="halloween"] .tv-chalk-corner { filter: hue-rotate(278deg) saturate(.8); }
+
+.tv-season-emblem {
+  width: clamp(2.7rem, 6vw, 7.25rem);
+  height: auto;
+  flex: none;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 5px 8px #0008);
+}
+
+.tv-season-light-string {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1.1rem;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--edge);
+}
+
+.tv-season-light-string i {
+  width: clamp(4px, .45vw, 9px);
+  height: clamp(6px, .63vw, 13px);
+  border-radius: 28% 28% 70% 70%;
+  background: var(--bulb, var(--light1));
+  box-shadow: 0 0 10px var(--bulb, var(--light1));
+  opacity: .78;
+  animation: tv-season-glow 3.6s ease-in-out infinite alternate;
+}
+
+.tv-season-light-string i:nth-child(3n + 2) { --bulb: var(--light2); }
+.tv-season-light-string i:nth-child(3n + 3) { --bulb: var(--light3); }
+.tv-chalkboard[data-tv-theme="valentine"] .tv-season-light-string i { border-radius: 50%; }
+.tv-chalkboard[data-tv-theme="july4"] .tv-season-light-string i {
+  clip-path: polygon(50% 0,62% 33%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 33%);
+  aspect-ratio: 1;
+  height: auto;
+  align-self: flex-start;
+}
+
+.tv-season-footer {
+  position: absolute;
+  inset: auto 1% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: clamp(1.35rem, 5.6vh, 4rem);
+  overflow: hidden;
+  background: linear-gradient(0deg, var(--season-tint), transparent);
+  border-bottom: 2px solid var(--edge);
+}
+
+.tv-season-footer > span {
+  width: clamp(.9rem, 3.2vw, 3.5rem);
+  opacity: .72;
+  transform-origin: bottom;
+  animation: tv-season-sway 3.9s ease-in-out infinite alternate;
+}
+.tv-season-footer > span:nth-child(3n + 2) { width: clamp(.7rem, 2.25vw, 2.6rem); opacity: .56; }
+.tv-season-footer > span:nth-child(3n + 3) { width: clamp(1rem, 3.65vw, 4rem); }
+
+@keyframes tv-season-glow {
+  from { opacity: .54; }
+  to { opacity: .95; }
+}
+
+@keyframes tv-season-sway {
+  from { transform: translateY(4px) rotate(-10deg); }
+  to { transform: translateY(-3px) rotate(9deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-season-light-string i, .tv-season-footer > span { animation: none; }
+}

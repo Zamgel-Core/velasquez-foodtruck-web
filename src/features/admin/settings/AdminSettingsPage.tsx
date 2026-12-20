@@ -1,6 +1,7 @@
 // 📍 Ruta: src/features/admin/settings/AdminSettingsPage.tsx
 
 import React from "react";
+import { DEFAULT_TV_THEME, TV_INTENSITIES, TV_THEMES, readTvIntensity, readTvTheme, tvMenuHref } from "../../tv-menu/tv-themes";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
@@ -229,9 +230,24 @@ export default function AdminSettingsPage() {
     setMessage("Ajustes base cargados. Presiona Guardar para aplicarlos.");
   };
 
+  const [tvTheme, setTvTheme] = React.useState(() => {
+    try {
+      return readTvTheme(window.localStorage.getItem("velasquez.tv-theme"));
+    } catch {
+      return DEFAULT_TV_THEME;
+    }
+  });
+
+  const [tvIntensity, setTvIntensity] = React.useState(() => {
+    try {
+      return readTvIntensity(window.localStorage.getItem("velasquez.tv-intensity"));
+    } catch {
+      return readTvIntensity(null);
+    }
+  });
+
   const openTvMenu = (recordingMode = false) => {
-    const url = recordingMode ? "/tv-menu?recording=1&theme=pizarra" : "/tv-menu";
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(tvMenuHref(tvTheme, recordingMode, tvIntensity), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -403,6 +419,47 @@ export default function AdminSettingsPage() {
                 title="Pantalla / TV Menu"
                 description="Accesos rápidos para abrir el menú digital público o una versión limpia para grabar contenido."
               >
+                <div className="mb-2 grid gap-3 sm:grid-cols-2">
+                <label className="block">
+                  <span className="text-sm font-black text-white">Tema del menú de TV</span>
+                  <select
+                    value={tvTheme}
+                    onChange={(event) => {
+                      const next = readTvTheme(event.target.value);
+                      setTvTheme(next);
+                      try {
+                        window.localStorage.setItem("velasquez.tv-theme", next);
+                      } catch {
+                        // The selected theme still works without browser storage.
+                      }
+                    }}
+                    className="mt-2 block w-full rounded-2xl border border-white/15 bg-[#171414] px-4 py-3 text-sm font-semibold text-white focus:border-red-500"
+                  >
+                    {TV_THEMES.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="text-sm font-black text-white">Intensidad del tema</span>
+                  <select
+                    value={tvIntensity}
+                    onChange={(event) => {
+                      const next = readTvIntensity(event.target.value);
+                      setTvIntensity(next);
+                      try {
+                        window.localStorage.setItem("velasquez.tv-intensity", next);
+                      } catch {
+                        // The selected intensity still works without browser storage.
+                      }
+                    }}
+                    className="mt-2 block w-full rounded-2xl border border-white/15 bg-[#171414] px-4 py-3 text-sm font-semibold text-white focus:border-red-500"
+                  >
+                    {TV_INTENSITIES.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </select>
+                </label>
+                </div>
+                <p className="mb-4 text-xs text-white/60">
+                  El tema y su intensidad se guardan en este navegador y se aplican al abrir cualquiera de los dos modos.
+                </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <button
                     type="button"
@@ -435,7 +492,7 @@ export default function AdminSettingsPage() {
                       <div>
                         <p className="text-sm font-black text-white">Modo grabación</p>
                         <p className="mt-1 text-xs font-semibold leading-relaxed text-white/45">
-                          Abre el menú con el tema Pizarra en una pestaña nueva, listo para grabar.
+                          Abre el menú con el tema elegido en una pestaña nueva, listo para grabar.
                         </p>
                       </div>
                       <ExternalLink className="h-4 w-4 shrink-0 text-white/35 transition group-hover:text-red-200" />

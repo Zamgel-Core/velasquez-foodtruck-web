@@ -225,3 +225,28 @@
     max-width: 11.5rem;
   }
 }
+
+/* Decorative intensity must not affect the catalog, prices, or QR contrast. */
+.tv-chalkboard[data-tv-intensity="soft"] :is(.tv-chalkboard-decor, .tv-season-emblem, .tv-chalk-hat) {
+  opacity: .53;
+}
+
+.tv-chalkboard[data-tv-intensity="soft"] .tv-menu-glow { opacity: .45; }
+.tv-chalkboard[data-tv-intensity="soft"] .tv-chalk-truck-track { opacity: .77; }
+
+.tv-chalkboard[data-tv-intensity="bold"] .tv-chalkboard-decor {
+  filter: brightness(1.17) saturate(1.24);
+}
+.tv-chalkboard[data-tv-intensity="bold"] .tv-menu-glow {
+  filter: brightness(1.28) saturate(1.35);
+}
+.tv-chalkboard[data-tv-intensity="bold"] :is(.tv-chalk-hat, .tv-season-emblem) {
+  filter: drop-shadow(0 0 12px #ffa76b58);
+}
+.tv-chalkboard[data-tv-intensity="bold"] .tv-chalk-fire > img {
+  scale: 1 1.14;
+}
+.tv-chalkboard[data-tv-intensity="bold"] .tv-season-footer > span {
+  opacity: .96;
+  scale: 1.12;
+}

@@ -2,6 +2,9 @@
 
 import React from "react";
 import "./tv-menu-chalkboard.css";
+import "./tv-menu-seasons.css";
+import { readTvIntensity, readTvTheme } from "./tv-themes";
+import { SeasonEdge, SeasonIcon } from "./TvSeasonalDecor";
 import { AnimatePresence, motion } from "motion/react";
 import { Clock, Flame, QrCode, Sparkles, Wifi, Truck } from "lucide-react";
 
@@ -62,6 +65,9 @@ export default function TvMenuPage() {
 
   const searchParams = new URLSearchParams(window.location.search);
   const chalkboard = searchParams.get("theme") !== "classic";
+  const theme = readTvTheme(searchParams.get("theme"));
+  const intensity = readTvIntensity(searchParams.get("intensity"));
+  const season = theme !== "pizarra" ? theme : null;
   const recordingParam = searchParams.get("recording");
   const recordingMode = recordingParam === "1" || recordingParam === "true";
 
@@ -198,6 +204,8 @@ export default function TvMenuPage() {
   return (
     <main
       data-tv-mode={recordingMode ? "recording" : "live"}
+      data-tv-theme={chalkboard ? theme : "classic"}
+      data-tv-intensity={intensity}
       className={`relative h-screen w-screen overflow-hidden bg-[#050505] text-white ${
         recordingMode ? "aspect-video" : ""
       } ${chalkboard ? "tv-chalkboard" : ""}`}
@@ -211,11 +219,14 @@ export default function TvMenuPage() {
           {["tl", "tr", "bl", "br"].map((corner) => (
             <img key={corner} className={`tv-chalk-corner tv-chalk-corner--${corner}`} src="/branding/velasquez-tv/esquina.svg" alt="" />
           ))}
-          <div className="tv-chalk-fire">
-            {Array.from({ length: 7 }, (_, index) => (
-              <img key={index} src="/branding/velasquez-tv/llamas.svg" alt="" />
-            ))}
-          </div>
+          {season && <SeasonEdge theme={season} />}
+          {!season && (
+            <div className="tv-chalk-fire">
+              {Array.from({ length: 7 }, (_, index) => (
+                <img key={index} src="/branding/velasquez-tv/llamas.svg" alt="" />
+              ))}
+            </div>
+          )}
         </div>
       )}
       <div className="tv-menu-layout relative z-10 flex h-screen flex-col overflow-hidden px-5 py-4">
@@ -241,7 +252,8 @@ export default function TvMenuPage() {
                 </h1>
               </div>
 
-              {chalkboard && (
+              {season && <SeasonIcon theme={season} className="tv-season-emblem" />}
+              {chalkboard && !season && (
                 <img className="tv-chalk-hat" src="/branding/velasquez-tv/sombrero.svg" alt="" aria-hidden="true" />
               )}
               <div className="tv-menu-tagline hidden h-16 w-px bg-white/10 xl:block" />
@@ -261,13 +273,20 @@ export default function TvMenuPage() {
           {chalkboard && (
             <div className="tv-chalk-truck-track" aria-hidden="true">
               <div className="tv-chalk-truck-ride">
-                <svg className="tv-chalk-truck" viewBox="233 373 492 262" aria-hidden="true" focusable="false">
+                <svg className="tv-chalk-truck" viewBox={season === "christmas" ? "233 275 492 360" : "233 373 492 262"} aria-hidden="true" focusable="false">
                   <defs>
                     <clipPath id="tv-truck-from-velasquez-logo">
                       <path d="M238 448 L520 381 L635 416 L658 501 L720 537 L714 607 L667 607 C662 622 650 632 637 631 C623 631 611 621 608 606 L573 606 C571 619 557 632 543 631 C530 631 518 621 515 605 L456 605 C452 620 441 631 429 630 C415 629 405 620 403 606 L360 606 C355 622 345 630 331 630 C319 630 308 620 306 606 L264 607 L263 486 L239 477 Z" />
                     </clipPath>
                   </defs>
                   <image href="/images/velasquez-logo.png" width="1024" height="1024" clipPath="url(#tv-truck-from-velasquez-logo)" />
+                  {season === "christmas" && (
+                    <g transform="rotate(-10 510 387)">
+                      <path d="M461 386c0-46 20-86 53-92 30-6 55 20 70 20l-19 29-30-19c-9 18-8 34-6 61Z" fill="#e04a4e" stroke="#9e2939" strokeWidth="5"/>
+                      <rect x="448" y="375" width="100" height="29" rx="14" fill="#fff5dc" stroke="#d1b99f" strokeWidth="3"/>
+                      <circle cx="574" cy="327" r="15" fill="#fff5dc" stroke="#d1b99f" strokeWidth="3"/>
+                    </g>
+                  )}
                 </svg>
               </div>
             </div>
