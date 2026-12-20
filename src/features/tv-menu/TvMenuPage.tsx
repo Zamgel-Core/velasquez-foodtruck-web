@@ -25,7 +25,7 @@ const CATEGORY_EN: Record<string, string> = {
   Tortas: "Tortas",
   Burritos: "Burritos",
   Quesadillas: "Quesadillas",
-  Antojitos: "Antojitos",
+  Antojitos: "Mexican Favorites",
   Especialidades: "Mexican Favorites",
   Bebidas: "Drinks",
   "Hot Dogs": "Hot Dogs",
@@ -210,9 +210,9 @@ export default function TvMenuPage() {
             <img key={corner} className={`tv-chalk-corner tv-chalk-corner--${corner}`} src="/branding/velasquez-tv/esquina.svg" alt="" />
           ))}
           <div className="tv-chalk-fire">
-            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
-            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
-            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
+            {Array.from({ length: 7 }, (_, index) => (
+              <img key={index} src="/branding/velasquez-tv/llamas.svg" alt="" />
+            ))}
           </div>
         </div>
       )}
@@ -235,7 +235,7 @@ export default function TvMenuPage() {
                 </p>
 
                 <h1 className="text-5xl font-black uppercase leading-none tracking-tight xl:text-6xl">
-                  {chalkboard ? "Menú de la casa" : "Digital Menu"}
+                  Digital Menu
                 </h1>
               </div>
 
@@ -256,6 +256,20 @@ export default function TvMenuPage() {
             </div>
           </div>
 
+          {chalkboard && recordingMode && (
+            <div className="tv-chalk-truck-track" aria-hidden="true">
+              <div className="tv-chalk-truck-ride">
+                <svg className="tv-chalk-truck" viewBox="233 373 492 262" aria-hidden="true" focusable="false">
+                  <defs>
+                    <clipPath id="tv-truck-from-velasquez-logo">
+                      <path d="M238 448 L520 381 L635 416 L658 501 L720 537 L714 607 L667 607 C662 622 650 632 637 631 C623 631 611 621 608 606 L573 606 C571 619 557 632 543 631 C530 631 518 621 515 605 L456 605 C452 620 441 631 429 630 C415 629 405 620 403 606 L360 606 C355 622 345 630 331 630 C319 630 308 620 306 606 L264 607 L263 486 L239 477 Z" />
+                    </clipPath>
+                  </defs>
+                  <image href="/images/velasquez-logo.png" width="1024" height="1024" clipPath="url(#tv-truck-from-velasquez-logo)" />
+                </svg>
+              </div>
+            </div>
+          )}
           {!recordingMode && (
             <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur-md">
               <Clock className="h-5 w-5 text-red-300" />
@@ -425,7 +439,7 @@ export default function TvMenuPage() {
                 <div className="h-2.5 w-2.5 rounded-full bg-green-400 shadow-[0_0_15px_rgba(74,222,128,0.8)]" />
               </div>
 
-              <div className="flex items-center gap-2 border-l border-white/10 pl-3">
+              <div className="tv-menu-credit flex items-center gap-2 border-l border-white/10 pl-3">
                 <img
                   src={ZAMGEL_CORE_LOGO_SRC}
                   alt="Zamgel Core"

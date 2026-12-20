@@ -78,7 +78,7 @@
 
 /* Decorative edges stay out of the menu and QR hit areas. */
 .tv-chalkboard .tv-menu-layout {
-  padding: clamp(1rem, 2.5vh, 1.9rem) clamp(1.5rem, 2.8vw, 3.75rem) clamp(1.35rem, 4.0vh, 2.8rem);
+  padding: clamp(1rem, 2.5vh, 1.9rem) clamp(1.5rem, 2.8vw, 3.75rem) clamp(2.25rem, 6.5vh, 4.5rem);
 }
 
 .tv-chalkboard-decor {
@@ -106,32 +106,89 @@
 
 .tv-chalk-fire {
   position: absolute;
-  inset: auto 12% 0;
+  inset: auto 0 0;
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: flex-end;
-  opacity: .74;
-  height: clamp(15px, 3.2vh, 35px);
+  opacity: .92;
+  height: clamp(27px, 5.8vh, 64px);
   overflow: hidden;
-  border-bottom: 1px solid #ae462b;
+  border-bottom: 2px solid #b63b28;
+  background: linear-gradient(0deg, #9a2b20 0, transparent 9px);
 }
 
 .tv-chalk-fire > img {
-  height: 100%;
-  max-width: 29%;
-  object-fit: contain;
+  width: calc(100% / 7 + 3px);
+  flex: none;
+  height: var(--fire-height, 89%);
+  margin-inline: -1.5px;
+  object-fit: fill;
   object-position: center bottom;
   transform-origin: bottom center;
-  animation: tv-chalk-embers 2.8s ease-in-out infinite alternate;
+  animation: tv-chalk-embers 1.2s ease-in-out infinite;
 }
-.tv-chalk-fire > img:nth-child(2) { animation-delay: -.9s; animation-duration: 3.6s; }
-.tv-chalk-fire > img:nth-child(3) { animation-delay: -1.5s; animation-duration: 2.3s; }
+.tv-chalk-fire > img:nth-child(2n) { --fire-height: 100%; animation-delay: -.35s; animation-duration: 1.5s; }
+.tv-chalk-fire > img:nth-child(3n) { --fire-height: 68%; animation-delay: -.7s; animation-duration: 2s; }
+.tv-chalk-fire > img:nth-child(5) { --fire-height: 93%; animation-delay: -.9s; }
+.tv-chalk-fire > img:nth-child(7) { --fire-height: 77%; animation-delay: -.4s; }
 
 @keyframes tv-chalk-embers {
-  from { transform: scaleY(.72) skewX(-3deg); }
-  to   { transform: scaleY(1.0) skewX(3deg); }
+  0%, 100% { transform: scaleY(.54) skewX(-8deg); }
+  48% { transform: scaleY(1.03) skewX(6deg); }
+  75% { transform: scaleY(.74) skewX(-3deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tv-chalk-fire > img { animation: none; }
+}
+
+.tv-chalkboard .tv-menu-credit {
+  padding-inline-start: .9rem;
+  gap: .6rem;
+}
+.tv-chalkboard .tv-menu-credit img { width: 2.65rem; height: 2.65rem; }
+.tv-chalkboard .tv-menu-credit p:first-child { color: #d6ab92; font-size: .58rem; }
+.tv-chalkboard .tv-menu-credit p:last-child { color: var(--chalk); font-size: .98rem; }
+
+.tv-chalk-truck-track {
+  --truck-width: clamp(3.6rem, 6.3vw, 7.75rem);
+  position: relative;
+  min-width: 0;
+  max-width: 51rem;
+  align-self: center;
+  flex: 1 1 0;
+  margin-inline-end: 2rem;
+  height: clamp(2.8rem, 5.7vw, 5.6rem);
+}
+
+.tv-chalk-truck-track::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .23rem 0;
+  border-bottom: 1px dashed #c87443;
+  opacity: .65;
+}
+
+.tv-chalk-truck-ride {
+  position: absolute;
+  z-index: 1;
+  width: var(--truck-width);
+  bottom: 0;
+  transform: translateX(-50%);
+  animation: tv-chalk-truck-drive 8s linear infinite;
+}
+
+.tv-chalk-truck { display:block; width:100%; height:auto; }
+
+@keyframes tv-chalk-truck-drive {
+  0%, 100% { left: 0; transform: translateX(0) scaleX(1); }
+  49% { left: 100%; transform: translateX(-100%) scaleX(1); }
+  50% { left: 100%; transform: translateX(-100%) scaleX(-1); }
+  99% { left: 0; transform: translateX(0) scaleX(-1); }
+}
+@media (max-width: 790px) {
+  .tv-chalk-truck-track { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-chalk-truck-ride { animation: none; left: 50%; }
 }
