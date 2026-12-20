@@ -230,7 +230,7 @@ export default function AdminSettingsPage() {
   };
 
   const openTvMenu = (recordingMode = false) => {
-    const url = recordingMode ? "/tv-menu?recording=1" : "/tv-menu";
+    const url = recordingMode ? "/tv-menu?recording=1&theme=pizarra" : "/tv-menu";
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -435,7 +435,7 @@ export default function AdminSettingsPage() {
                       <div>
                         <p className="text-sm font-black text-white">Modo grabación</p>
                         <p className="mt-1 text-xs font-semibold leading-relaxed text-white/45">
-                          Abre /tv-menu?recording=1 con vista limpia para capturar promos.
+                          Abre el menú con el tema Pizarra en una pestaña nueva, listo para grabar.
                         </p>
                       </div>
                       <ExternalLink className="h-4 w-4 shrink-0 text-white/35 transition group-hover:text-red-200" />

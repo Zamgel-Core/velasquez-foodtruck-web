@@ -1,6 +1,7 @@
 // 📍 Ruta: src/features/tv-menu/TvMenuPage.tsx
 
 import React from "react";
+import "./tv-menu-chalkboard.css";
 import { AnimatePresence, motion } from "motion/react";
 import { Clock, Flame, QrCode, Sparkles, Wifi, Truck } from "lucide-react";
 
@@ -53,14 +54,14 @@ function productToTvItem(product: Product): TvItem {
 export default function TvMenuPage() {
   const [products, setProducts] = React.useState<Product[]>([]);
   const [loading, setLoading] = React.useState(true);
-  const [activeCategoryIndex, setActiveCategoryIndex] = React.useState(0);
-  const [activeItemIndex, setActiveItemIndex] = React.useState(0);
+  const [slide, setSlide] = React.useState({ category: 0, item: 0 });
+  const { category: activeCategoryIndex, item: activeItemIndex } = slide;
   const [time, setTime] = React.useState(() => new Date());
   const groupedItemsRef = React.useRef<Record<string, TvItem[]>>({});
   const tvCategoriesRef = React.useRef<string[]>([]);
-  const activeItemIndexRef = React.useRef(0);
 
   const searchParams = new URLSearchParams(window.location.search);
+  const chalkboard = searchParams.get("theme") === "pizarra";
   const recordingParam = searchParams.get("recording");
   const recordingMode = recordingParam === "1" || recordingParam === "true";
 
@@ -153,15 +154,9 @@ export default function TvMenuPage() {
     tvCategoriesRef.current = tvCategories;
 
     if (activeCategoryIndex >= tvCategories.length) {
-      setActiveCategoryIndex(0);
-      setActiveItemIndex(0);
-      activeItemIndexRef.current = 0;
+      setSlide({ category: 0, item: 0 });
     }
   }, [activeCategoryIndex, groupedItems, tvCategories]);
-
-  React.useEffect(() => {
-    activeItemIndexRef.current = activeItemIndex;
-  }, [activeItemIndex]);
 
   const activeCategory =
     tvCategories[activeCategoryIndex] ?? tvCategories[0] ?? "Tacos";
@@ -174,38 +169,18 @@ export default function TvMenuPage() {
 
   React.useEffect(() => {
     const interval = window.setInterval(() => {
-      setActiveCategoryIndex((currentCategoryIndex) => {
+      setSlide((current) => {
         const currentCategories = tvCategoriesRef.current;
-
-        if (currentCategories.length === 0) {
-          activeItemIndexRef.current = 0;
-          setActiveItemIndex(0);
-          return 0;
+        if (currentCategories.length === 0 || current.category >= currentCategories.length) {
+          return { category: 0, item: 0 };
         }
 
-        const safeCategoryIndex =
-          currentCategoryIndex >= currentCategories.length
-            ? 0
-            : currentCategoryIndex;
-
-        const currentCategory = currentCategories[safeCategoryIndex] ?? "Tacos";
-        const itemsInCategory = groupedItemsRef.current[currentCategory] ?? [];
-        const currentItemIndex = activeItemIndexRef.current;
-
-        if (
-          itemsInCategory.length > 0 &&
-          currentItemIndex < itemsInCategory.length - 1
-        ) {
-          const nextItemIndex = currentItemIndex + 1;
-          activeItemIndexRef.current = nextItemIndex;
-          setActiveItemIndex(nextItemIndex);
-          return safeCategoryIndex;
+        const itemsInCategory = groupedItemsRef.current[currentCategories[current.category]] ?? [];
+        if (current.item < itemsInCategory.length - 1) {
+          return { category: current.category, item: current.item + 1 };
         }
 
-        activeItemIndexRef.current = 0;
-        setActiveItemIndex(0);
-
-        return (safeCategoryIndex + 1) % currentCategories.length;
+        return { category: (current.category + 1) % currentCategories.length, item: 0 };
       });
     }, SLIDE_INTERVAL_MS);
 
@@ -223,14 +198,26 @@ export default function TvMenuPage() {
     <main
       className={`relative h-screen w-screen overflow-hidden bg-[#050505] text-white ${
         recordingMode ? "aspect-video" : ""
-      }`}
+      } ${chalkboard ? "tv-chalkboard" : ""}`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.22),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(220,38,38,0.16),transparent_35%)]" />
+      <div aria-hidden="true" className="tv-menu-glow absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(249,115,22,0.22),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(220,38,38,0.16),transparent_35%)]" />
       <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-red-500/15 blur-3xl" />
       <div className="absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-red-600/10 blur-3xl" />
 
-      <div className="relative z-10 flex h-screen flex-col overflow-hidden px-5 py-4">
-        <header className="flex items-center justify-between gap-4">
+      {chalkboard && (
+        <div className="tv-chalkboard-decor" aria-hidden="true">
+          {["tl", "tr", "bl", "br"].map((corner) => (
+            <img key={corner} className={`tv-chalk-corner tv-chalk-corner--${corner}`} src="/branding/velasquez-tv/esquina.svg" alt="" />
+          ))}
+          <div className="tv-chalk-fire">
+            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
+            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
+            <img src="/branding/velasquez-tv/llamas.svg" alt="" />
+          </div>
+        </div>
+      )}
+      <div className="tv-menu-layout relative z-10 flex h-screen flex-col overflow-hidden px-5 py-4">
+        <header className="tv-menu-header flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="flex h-24 w-24 items-center justify-center rounded-3xl border border-red-500/30 bg-black/55 p-3 shadow-[0_0_40px_rgba(249,115,22,0.28)]">
               <img
@@ -248,10 +235,13 @@ export default function TvMenuPage() {
                 </p>
 
                 <h1 className="text-5xl font-black uppercase leading-none tracking-tight xl:text-6xl">
-                  Digital Menu
+                  {chalkboard ? "Menú de la casa" : "Digital Menu"}
                 </h1>
               </div>
 
+              {chalkboard && (
+                <img className="tv-chalk-hat" src="/branding/velasquez-tv/sombrero.svg" alt="" aria-hidden="true" />
+              )}
               <div className="hidden h-16 w-px bg-white/10 xl:block" />
 
               <div className="hidden xl:block">
@@ -289,7 +279,7 @@ export default function TvMenuPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
-              className="relative overflow-hidden rounded-[1.5rem] border border-red-500/20 bg-black/55 shadow-[0_0_55px_rgba(249,115,22,0.15)]"
+              className="tv-menu-hero relative overflow-hidden rounded-[1.5rem] border border-red-500/20 bg-black/55 shadow-[0_0_55px_rgba(249,115,22,0.15)]"
             >
               {featuredItem ? (
                 <>
@@ -303,11 +293,11 @@ export default function TvMenuPage() {
                     className="absolute inset-0 h-full w-full object-cover"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/72 via-black/38 to-black/5" />
+                  <div className="tv-menu-overlay absolute inset-0 bg-gradient-to-r from-black/72 via-black/38 to-black/5" />
 
                   <div className="relative flex h-full flex-col justify-between p-6">
                     <div>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-600/20 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-red-200">
+                      <div className="tv-menu-category inline-flex items-center gap-2 rounded-full border border-red-500/25 bg-red-600/20 px-4 py-2 text-sm font-black uppercase tracking-[0.18em] text-red-200">
                         <Flame className="h-4 w-4" />
                         {categoryLabel(activeCategory)}
                       </div>
@@ -327,7 +317,7 @@ export default function TvMenuPage() {
                           Price
                         </p>
 
-                        <p className="text-5xl font-black text-red-400 drop-shadow-[0_0_20px_rgba(249,115,22,0.45)] xl:text-7xl">
+                        <p className="tv-menu-price text-5xl font-black text-red-400 drop-shadow-[0_0_20px_rgba(249,115,22,0.45)] xl:text-7xl">
                           {featuredItem.price}
                         </p>
                       </div>
@@ -353,7 +343,7 @@ export default function TvMenuPage() {
           </AnimatePresence>
 
           <aside className="flex flex-col gap-3 overflow-hidden">
-            <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-3 backdrop-blur-xl">
+            <div className="tv-menu-qr rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-3 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <QrCode className="h-6 w-6 text-red-300" />
 
@@ -379,7 +369,7 @@ export default function TvMenuPage() {
               </p>
             </div>
 
-            <div className="min-h-0 overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/40 p-3 backdrop-blur-xl">
+            <div className="tv-menu-list min-h-0 overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/40 p-3 backdrop-blur-xl">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-xl font-black uppercase">
                   More {categoryLabel(activeCategory)}
@@ -411,7 +401,7 @@ export default function TvMenuPage() {
                         </p>
                       </div>
 
-                      <p className="text-lg font-black text-red-300">
+                      <p className="tv-menu-price text-lg font-black text-red-300">
                         {item.price}
                       </p>
                     </div>
@@ -461,9 +451,9 @@ export default function TvMenuPage() {
             {tvCategories.map((category, index) => (
               <button
                 key={category}
+                aria-current={activeCategory === category ? "true" : undefined}
                 onClick={() => {
-                  setActiveCategoryIndex(index);
-                  setActiveItemIndex(0);
+                  setSlide({ category: index, item: 0 });
                 }}
                 className={`whitespace-nowrap rounded-full border px-4 py-2 text-xs font-black uppercase tracking-[0.15em] transition-all duration-300 ${
                   activeCategory === category

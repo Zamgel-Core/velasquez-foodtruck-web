@@ -1,0 +1,137 @@
+/* Optional TV-only theme. Enable with /tv-menu?theme=pizarra. */
+.tv-chalkboard {
+  --chalk: #fff5e4;
+  --ember: #ffc072;
+  --paprika: #a42d23;
+  color: var(--chalk);
+  background-color: #141211;
+}
+
+.tv-chalkboard .tv-menu-glow {
+  background:
+    radial-gradient(ellipse at top left, #c34a201f, transparent 42%),
+    radial-gradient(ellipse at bottom right, #a42d231f, transparent 45%);
+}
+
+.tv-chalkboard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .36;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='chalk'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23chalk)' opacity='.2' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
+}
+
+.tv-chalkboard .tv-menu-header {
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--paprika);
+  box-shadow: 0 5px 0 -4px #e39246;
+}
+
+.tv-chalkboard .tv-menu-header h1 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -.04em;
+}
+
+.tv-chalkboard .tv-menu-hero,
+.tv-chalkboard .tv-menu-qr,
+.tv-chalkboard .tv-menu-list {
+  border-radius: .55rem;
+  border-color: #a94c35;
+  box-shadow: inset 0 0 0 3px #180f0a35;
+}
+
+.tv-chalkboard .tv-menu-qr,
+.tv-chalkboard .tv-menu-list {
+  background-color: #211815;
+}
+
+.tv-chalkboard .tv-menu-category {
+  color: #21130c;
+  background: #ffad52;
+  border: 0;
+  border-radius: .15em;
+  clip-path: polygon(2% 0, 100% 3%, 98% 21%, 100% 32%, 98% 79%, 100% 92%, 0 100%, 2% 64%, 0 47%);
+}
+
+.tv-chalkboard .tv-menu-price {
+  color: var(--ember);
+  filter: none;
+  text-shadow: 0 2px 4px #0c0704;
+}
+
+.tv-chalkboard .tv-menu-overlay {
+  background: linear-gradient(90deg, #100a07eb, #140c0770 52%, #100a070a 85%),
+    linear-gradient(0deg, #0c0806e8 0%, transparent 38%);
+}
+
+.tv-chalkboard .tv-menu-qr h3 {
+  color: var(--ember);
+}
+
+.tv-chalkboard footer button[aria-current="true"] {
+  background: var(--paprika);
+  border-color: var(--ember);
+}
+
+/* Decorative edges stay out of the menu and QR hit areas. */
+.tv-chalkboard .tv-menu-layout {
+  padding: clamp(1rem, 2.5vh, 1.9rem) clamp(1.5rem, 2.8vw, 3.75rem) clamp(1.35rem, 4.0vh, 2.8rem);
+}
+
+.tv-chalkboard-decor {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.tv-chalk-corner {
+  position: absolute;
+  width: clamp(2.5rem, 8vw, 10rem);
+  height: auto;
+}
+.tv-chalk-corner--tl { top: .4rem; left: .35rem; }
+.tv-chalk-corner--tr { top: .4rem; right: .35rem; transform: scaleX(-1); }
+.tv-chalk-corner--bl { bottom: .35rem; left: .35rem; transform: scaleY(-1); }
+.tv-chalk-corner--br { bottom: .35rem; right: .35rem; transform: scale(-1); }
+
+.tv-chalk-hat {
+  width: clamp(3.5rem, 7vw, 8.5rem);
+  height: auto;
+  flex: none;
+  transform: rotate(-8deg);
+}
+
+.tv-chalk-fire {
+  position: absolute;
+  inset: auto 12% 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  opacity: .74;
+  height: clamp(15px, 3.2vh, 35px);
+  overflow: hidden;
+  border-bottom: 1px solid #ae462b;
+}
+
+.tv-chalk-fire > img {
+  height: 100%;
+  max-width: 29%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: bottom center;
+  animation: tv-chalk-embers 2.8s ease-in-out infinite alternate;
+}
+.tv-chalk-fire > img:nth-child(2) { animation-delay: -.9s; animation-duration: 3.6s; }
+.tv-chalk-fire > img:nth-child(3) { animation-delay: -1.5s; animation-duration: 2.3s; }
+
+@keyframes tv-chalk-embers {
+  from { transform: scaleY(.72) skewX(-3deg); }
+  to   { transform: scaleY(1.0) skewX(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-chalk-fire > img { animation: none; }
+}

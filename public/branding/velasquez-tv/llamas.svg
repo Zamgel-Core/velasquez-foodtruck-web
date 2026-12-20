@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 42">
+  <defs><linearGradient id="fire" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ff9c42"/><stop offset="1" stop-color="#ab2c21"/></linearGradient></defs>
+  <path d="M0 42c16-6 31-12 40-29 6 14 0 19 4 22 14-3 27-18 36-33 5 14-4 22 0 29 10-1 18-9 20-19 7 6 6 14 4 18 5-3 14-9 25-29 5 12-1 24 6 29 9-1 17-11 20-15 5 8 1 15 3 20 13-5 22-15 25-24 6 6 4 16 1 22 19-1 28 7 46 9z" fill="url(#fire)"/>
+  <path d="M56 42c13-5 20-10 24-19 2 8-1 9 3 13 8-1 18-6 22-11 1 7 4 11 8 12 7-4 14-12 17-19 2 13 3 18 9 20 7-2 13-3 18-7 1 6 7 9 13 11z" fill="#ffb44d"/>
+</svg>
