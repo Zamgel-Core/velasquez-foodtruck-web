@@ -1,4 +1,4 @@
-/* Optional TV-only theme. Enable with /tv-menu?theme=pizarra. */
+/* Shared TV theme for live and recording. Use ?theme=classic for the legacy look. */
 .tv-chalkboard {
   --chalk: #fff5e4;
   --ember: #ffc072;
@@ -191,4 +191,37 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tv-chalk-truck-ride { animation: none; left: 50%; }
+}
+
+.tv-chalkboard[data-tv-mode="live"] .tv-menu-clock {
+  flex: none;
+  white-space: nowrap;
+  border-color: #a94c35;
+  color: var(--chalk);
+}
+
+.tv-chalkboard[data-tv-mode="live"] .tv-chalk-truck-track {
+  margin-inline-end: 0;
+}
+
+.tv-chalkboard[data-tv-mode="live"] .tv-menu-categories {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1480px) {
+  .tv-chalkboard[data-tv-mode="live"] .tv-menu-tagline {
+    display: none;
+  }
+}
+
+@media (max-height: 820px) {
+  .tv-chalkboard[data-tv-mode="live"] .tv-menu-qr img {
+    max-height: 10.5rem;
+    width: auto;
+    margin-inline: auto;
+  }
+  .tv-chalkboard[data-tv-mode="live"] .tv-menu-qr .bg-white {
+    max-width: 11.5rem;
+  }
 }

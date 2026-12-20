@@ -61,7 +61,7 @@ export default function TvMenuPage() {
   const tvCategoriesRef = React.useRef<string[]>([]);
 
   const searchParams = new URLSearchParams(window.location.search);
-  const chalkboard = searchParams.get("theme") === "pizarra";
+  const chalkboard = searchParams.get("theme") !== "classic";
   const recordingParam = searchParams.get("recording");
   const recordingMode = recordingParam === "1" || recordingParam === "true";
 
@@ -192,10 +192,12 @@ export default function TvMenuPage() {
   const formattedTime = time.toLocaleTimeString("en-US", {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "America/Chicago",
   });
 
   return (
     <main
+      data-tv-mode={recordingMode ? "recording" : "live"}
       className={`relative h-screen w-screen overflow-hidden bg-[#050505] text-white ${
         recordingMode ? "aspect-video" : ""
       } ${chalkboard ? "tv-chalkboard" : ""}`}
@@ -242,9 +244,9 @@ export default function TvMenuPage() {
               {chalkboard && (
                 <img className="tv-chalk-hat" src="/branding/velasquez-tv/sombrero.svg" alt="" aria-hidden="true" />
               )}
-              <div className="hidden h-16 w-px bg-white/10 xl:block" />
+              <div className="tv-menu-tagline hidden h-16 w-px bg-white/10 xl:block" />
 
-              <div className="hidden xl:block">
+              <div className="tv-menu-tagline hidden xl:block">
                 <p className="text-sm font-black uppercase tracking-[0.25em] text-white/60">
                   Made Fresh to Order
                 </p>
@@ -256,7 +258,7 @@ export default function TvMenuPage() {
             </div>
           </div>
 
-          {chalkboard && recordingMode && (
+          {chalkboard && (
             <div className="tv-chalk-truck-track" aria-hidden="true">
               <div className="tv-chalk-truck-ride">
                 <svg className="tv-chalk-truck" viewBox="233 373 492 262" aria-hidden="true" focusable="false">
@@ -271,7 +273,7 @@ export default function TvMenuPage() {
             </div>
           )}
           {!recordingMode && (
-            <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur-md">
+            <div className="tv-menu-clock flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 backdrop-blur-md">
               <Clock className="h-5 w-5 text-red-300" />
 
               <div>
@@ -461,7 +463,7 @@ export default function TvMenuPage() {
         </section>
 
         {!recordingMode && (
-          <footer className="flex items-center gap-2 overflow-x-auto pt-2">
+          <footer className="tv-menu-categories flex items-center gap-2 overflow-x-auto pt-2">
             {tvCategories.map((category, index) => (
               <button
                 key={category}
