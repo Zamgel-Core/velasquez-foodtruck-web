@@ -483,7 +483,7 @@ For questions regarding our services or communications, please contact us throug
           settings={settings}
         />
         {settings.tiktok_feed_enabled && <TikTokSection lang={lang} />}
-        <Footer setLegalModal={setLegalModal} t={t} />
+        <Footer lang={lang} setLegalModal={setLegalModal} t={t} />
         {legalModal && (
           <LegalModal
             legalModal={legalModal}
